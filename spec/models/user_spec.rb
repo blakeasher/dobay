@@ -1,0 +1,59 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+RSpec.describe User, type: :model do
+  let(:code) { 'supersecretpassword123' }
+
+  context 'validation' do
+    it { should define_enum_for(:role).with_values(%i[user member admin]) }
+    it { should validate_uniqueness_of(:email).case_insensitive }
+    it { should validate_presence_of(:email) }
+    it { should_not validate_presence_of(:first_name) }
+    it { should_not validate_presence_of(:last_name) }
+
+    it 'denies short passwords' do
+      user = User.create(email: 'test@example.com', password: 'word', password_confirmation: 'word')
+
+      expect(user.errors[:password][0]).to include('is too short')
+    end
+
+    it 'accepts a valid email' do
+      user = User.create(email: 'test@example.com', password: code, password_confirmation: code)
+
+      expect(user.valid?).to be(true)
+    end
+
+    it 'denies previously used email with different casing' do
+      user1 = User.create(email: 'test@example.com', password: code, password_confirmation: code)
+      user2 = User.create(email: 'teST@example.com', password: code, password_confirmation: code)
+
+      expect(user1.valid?).to be(true)
+      expect(user2.valid?).to be(false)
+    end
+
+    it 'denies an invalid email' do
+      user = User.create(email: 'not-an-email', password: code, password_confirmation: code)
+
+      expect(user.errors[:email]).to include('is invalid')
+    end
+
+    xit 'denies an invalid email domain' do
+      user = User.create(email: 'sus@defnotadomain.com', password: code, password_confirmation: code)
+      expect(user.errors[:email]).to include('is invalid')
+    end
+
+    xit 'denies subaddressing an email' do
+      user = User.create(email: 'hello+world@example.com', password: code, password_confirmation: code)
+      expect(user.errors[:email]).to include('is invalid')
+    end
+
+    %w[gmail hotmail yahoo].each do |domain|
+      xit "denies #{domain} email domains" do
+        user = User.create(email: "denylist@#{domain}.com", password: code, password_confirmation: code)
+
+        expect(user.errors[:email]).to include('has an invalid domain')
+      end
+    end
+  end
+end
