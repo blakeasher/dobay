@@ -78,3 +78,5 @@ end
 group :test do
   gem 'shoulda-matchers', '~> 5.3'
 end
+
+gem 'devise', '~> 4.9'
