@@ -38,18 +38,18 @@ RSpec.describe User, type: :model do
       expect(user.errors[:email]).to include('is invalid')
     end
 
-    xit 'denies an invalid email domain' do
+    it 'denies an invalid email domain' do
       user = User.create(email: 'sus@defnotadomain.com', password: code, password_confirmation: code)
       expect(user.errors[:email]).to include('is invalid')
     end
 
-    xit 'denies subaddressing an email' do
+    it 'denies subaddressing an email' do
       user = User.create(email: 'hello+world@example.com', password: code, password_confirmation: code)
       expect(user.errors[:email]).to include('is invalid')
     end
 
     %w[gmail hotmail yahoo].each do |domain|
-      xit "denies #{domain} email domains" do
+      it "denies #{domain} email domains" do
         user = User.create(email: "denylist@#{domain}.com", password: code, password_confirmation: code)
 
         expect(user.errors[:email]).to include('has an invalid domain')

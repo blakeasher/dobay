@@ -80,3 +80,4 @@ group :test do
 end
 
 gem 'devise', '~> 4.9'
+gem 'valid_email2', '~> 4.0'
