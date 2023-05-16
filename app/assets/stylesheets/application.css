@@ -13,3 +13,37 @@
  *= require_tree .
  *= require_self
  */
+
+.modal-container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  background-color: rgba(45, 55, 72, 0.5);
+}
+
+.modal {
+  background-color: white;
+  position: fixed;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.app-input {
+  border: 1px solid #CBD5E0;
+  border-radius: 6px;
+}
+
+.btn-alt {
+  background-color: white;
+  color: #334155;
+}
+.btn-alt:hover {
+  background-color: white;
+  color: #1e293b;
+}

@@ -4,5 +4,5 @@ Rails.application.routes.draw do
   devise_for :users, path: 'member'
   root 'home#index'
 
-  resources :users, only: [:index]
+  resources :users, only: %i[index new create]
 end

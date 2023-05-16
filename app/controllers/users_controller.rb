@@ -7,4 +7,28 @@ class UsersController < ApplicationController
       UserPresenter.new(user)
     end
   end
+
+  def new
+    @user = User.new
+  end
+
+  def create
+    @user = User.create(password: Devise.friendly_token, **user_params)
+
+    respond_to do |f|
+      if @user.save
+        @user = UserPresenter.new(@user)
+        f.html { render :index }
+        f.turbo_stream
+      else
+        f.html { render :new, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  private
+
+  def user_params
+    params.require(:user).permit(:first_name, :last_name, :email)
+  end
 end

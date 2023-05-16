@@ -2,12 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-
 @layer components {
-  .btn-primary {
-    @apply py-2 px-4 bg-blue-200;
+  [type=button], [type=submit], button, .btn-link, .btn-alt {
+    @apply bg-indigo-500 text-white active:bg-indigo-600 font-normal text-sm px-4 py-2 rounded shadow hover:shadow-md hover:bg-indigo-600 ease-linear transition-all duration-150;
+  }
+  input {
+    @apply mt-1 mb-4;
+  }
+  label {
+    @apply text-gray-600 text-sm font-medium block;
+  }
+  table {
+    @apply border-gray-300;
+  }
+  th {
+    @apply px-4 py-5 text-sm font-medium text-gray-700;
+  }
+  tbody {
+    @apply text-sm font-normal text-gray-500;
+  }
+  td {
+    @apply px-4 py-5;
   }
 }
-
-*/
