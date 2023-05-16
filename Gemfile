@@ -72,6 +72,8 @@ end
 
 group :test do
   gem 'shoulda-matchers', '~> 5.3'
+  gem 'capybara', '~> 3.39'
+  gem 'cuprite', '~> 0.14.3'
 end
 
 gem 'devise', '~> 4.9'
