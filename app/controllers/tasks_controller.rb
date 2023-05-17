@@ -1,5 +1,8 @@
 class TasksController < ApplicationController
   before_action :set_task, only: %i[show edit update]
+  before_action :authorize_admin!, only: %i[new create]
+  before_action :authorize_member!, only: %i[edit update]
+  before_action :authenticate_user!, except: %i[index show]
 
   def index
     @tasks = Task.all
@@ -18,7 +21,7 @@ class TasksController < ApplicationController
 
     respond_to do |format|
       if @task.save
-        format.html { redirect_to task_url(@task), notice: 'Task was successfully created.' }
+        format.html { redirect_to tasks_path, notice: 'Task was successfully created.' }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -27,10 +30,16 @@ class TasksController < ApplicationController
 
   def update
     respond_to do |format|
-      if @task.update(task_params)
-        format.html { redirect_to task_url(@task), notice: 'Task was successfully updated.' }
+      if current_user.admin? || @task.assignee == current_user
+        @task.update(task_params)
       else
+        @task.errors.add(:updater, "is not an assignee")
+      end
+
+      if @task.errors.any?
         format.html { render :edit, status: :unprocessable_entity }
+      else
+        format.html { redirect_to task_url(@task), notice: 'Task was successfully updated.' }
       end
     end
   end

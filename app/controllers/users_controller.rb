@@ -13,7 +13,7 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.create(password: Devise.friendly_token, **user_params)
+    @user = User.create(password: Devise.friendly_token, role: :member, **user_params)
 
     respond_to do |f|
       if @user.save
