@@ -1,22 +1,30 @@
-<div id="<%= dom_id task %>">
+<div id="<%= dom_id task %>" class="card rounded-lg shadow-lg text-gray-500">
   <p class="my-5">
-    <strong class="block font-medium mb-1">Description</strong>
+    <span class="block font-medium text-sm text-gray-400 mb-1">Description</span>
     <%= task.title %>
   </p>
 
   <p class="my-5">
-    <strong class="block font-medium mb-1">Completion Status</strong>
-    <%= task.completed_at.nil? ? '◻️ To do' : '🎉 Complete!' %>
+    <span class="block font-medium text-sm text-gray-400 mb-1">Completion Status</span>
+    <%= task.completed_at.nil? ? '🎯  To do' : '🎉  Complete!' %>
   </p>
 
   <p class="my-5">
-    <strong class="block font-medium mb-1">Assignee</strong>
-    <%= task.assignee_id %>
+    <span class="block font-medium text-sm text-gray-400 mb-1">Assignee</span>
+    <%= task.assignee.email %>
   </p>
 
-  <% if action_name != "show" %>
-    <%= link_to "Show this task", task, class: "btn-link" %>
-    <%= link_to 'Edit this task', edit_task_path(task), class: "btn-link" %>
-    <hr class="mt-6">
-  <% end %>
+  <p class="my-5">
+    <span class="block font-medium text-sm text-gray-400 mb-1">Date Created</span>
+    <%= task.created_at.strftime('%m/%d/%Y') %>
+  </p>
+
+  <div class="p-none flex justify-between gap-2">
+    <% if action_name != "show" %>
+      <%= link_to "View", task, class: "btn-link w-full" %>
+      <% if current_user&.task_authorized? %>
+        <%= link_to 'Edit', edit_task_path(task), class: "btn-link w-full bg-purple-700 hover:bg-purple-800" %>
+      <% end %>
+    <% end %>
+  </div>
 </div>

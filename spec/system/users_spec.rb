@@ -15,7 +15,7 @@ RSpec.describe 'Users', type: :system do
 
         expect(page).to have_selector('body')
 
-        within('#new_user') do
+        within('main') do
           expect(page).to have_text('+ Create new user')
         end
         within('tbody') do

@@ -13,6 +13,10 @@ class User < ApplicationRecord
                     'valid_email_2/email': { mx: true, disallow_subaddressing: true }
   validate :email_domain
 
+  def task_authorized?
+    User::MEMBER_ROLES.include?(role)
+  end
+
   private
 
   def email_domain

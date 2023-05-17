@@ -5,7 +5,7 @@ class TasksController < ApplicationController
   before_action :authenticate_user!, except: %i[index show]
 
   def index
-    @tasks = Task.all
+    @tasks = Task.all.includes(:assignee)
   end
 
   def show; end
@@ -31,16 +31,10 @@ class TasksController < ApplicationController
 
   def update
     respond_to do |format|
-      if current_user.admin? || @task.assignee == current_user
-        @task.update(task_params)
-      else
-        @task.errors.add(:updater, "is not an assignee")
-      end
-
-      if @task.errors.any?
-        format.html { render :edit, status: :unprocessable_entity }
-      else
+      if @task.update(task_params)
         format.html { redirect_to task_url(@task), notice: 'Task was successfully updated.' }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
       end
     end
   end
@@ -52,6 +46,6 @@ class TasksController < ApplicationController
   end
 
   def task_params
-    params.require(:task).permit(:title, :completed_at)
+    params.require(:task).permit(:title, :completed_at, :assignee_id)
   end
 end

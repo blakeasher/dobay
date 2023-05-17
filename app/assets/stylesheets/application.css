@@ -47,3 +47,18 @@
   background-color: white;
   color: #1e293b;
 }
+.card {
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: linear-gradient(to right, white, white),linear-gradient(90deg,#ffd16a,#ec61b2 50%,#6e40f1);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  font-size: 16px;
+  width: 300px;
+  padding: 12px 30px;
+  text-decoration: none;
+}

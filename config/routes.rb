@@ -2,7 +2,7 @@
 
 Rails.application.routes.draw do
   devise_for :users, path: 'member'
-  root 'home#index'
+  root 'tasks#index'
 
   resources :tasks, only: %i[index show new create edit update]
   resources :users, only: %i[index new create]

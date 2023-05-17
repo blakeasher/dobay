@@ -18,8 +18,7 @@ class UsersController < ApplicationController
     respond_to do |f|
       if @user.save
         @user = UserPresenter.new(@user)
-        f.html { render :index }
-        f.turbo_stream
+        f.html { redirect_to users_path, notice: "User was successfully created." }
       else
         f.html { render :new, status: :unprocessable_entity }
       end

@@ -1,3 +1,6 @@
+<% if notice.present? %>
+  <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+<% end %>
 <div class="rounded-md border bg-white">
   <table class="w-full text-left">
     <thead>
@@ -7,9 +10,7 @@
         </th>
         <th scope="col"></th>
         <th scope="col">
-          <%= turbo_frame_tag "new_user" do %>
-            <%= link_to "+ Create new user", new_user_path, class: "btn-link float-right" %>
-          <% end %>
+          <%= link_to "+ Create new user", new_user_path, class: "btn-link float-right" %>
         </th>
       </tr>
       <tr class="bg-gray-50">

@@ -52,13 +52,13 @@ RSpec.describe 'Tasks', type: :request do
   end
 
   describe 'POST /tasks' do
-    let(:task) { Task.new }
+    let(:task) { Task.new() }
 
     it 'succeeds' do
       login_as(admin)
       post tasks_path, params: { task: { title: 'Order pizza' } }
 
-      expect(response).to redirect_to(tasks_path)
+      expect(response).to redirect_to(task_path(Task.last))
     end
 
     context 'when unauthorized' do
@@ -129,14 +129,14 @@ RSpec.describe 'Tasks', type: :request do
       expect(response).to redirect_to(task_path(task))
     end
 
+    it 'succeeds for members' do
+      login_as(member)
+      put task_path(task), params: { task: { completed_at: Time.now } }
+
+      expect(response).to redirect_to(task_path(task))
+    end
+
     context 'when unauthorized' do
-      it 'errors for non-admin non-assignees' do
-        login_as(member)
-        put task_path(task), params: { task: { completed_at: Time.now } }
-
-        expect(response).to have_http_status(:unprocessable_entity)
-      end
-
       it 'redirects non-logged-in users' do
         put task_path(task), params: { task: { completed_at: Time.now } }
 
