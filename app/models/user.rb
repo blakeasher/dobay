@@ -5,8 +5,10 @@ class User < ApplicationRecord
 
   enum :role, %i[user member admin]
 
-  validates :email, uniqueness: { case_sensitive: false }
-  validates :email, presence: true, 'valid_email_2/email': { mx: true, disallow_subaddressing: true }
+  has_many :tasks, foreign_key: :assignee_id
+
+  validates :email, uniqueness: { case_sensitive: false }, presence: true,
+                    'valid_email_2/email': { mx: true, disallow_subaddressing: true }
   validate :email_domain
 
   private
