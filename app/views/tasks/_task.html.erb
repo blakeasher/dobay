@@ -1,0 +1,22 @@
+<div id="<%= dom_id task %>">
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Description</strong>
+    <%= task.title %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Completion Status</strong>
+    <%= task.completed_at.nil? ? '◻️ To do' : '🎉 Complete!' %>
+  </p>
+
+  <p class="my-5">
+    <strong class="block font-medium mb-1">Assignee</strong>
+    <%= task.assignee_id %>
+  </p>
+
+  <% if action_name != "show" %>
+    <%= link_to "Show this task", task, class: "btn-link" %>
+    <%= link_to 'Edit this task', edit_task_path(task), class: "btn-link" %>
+    <hr class="mt-6">
+  <% end %>
+</div>
