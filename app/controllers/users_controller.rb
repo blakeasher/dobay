@@ -4,7 +4,7 @@ class UsersController < ApplicationController
   before_action :set_roles
 
   def index
-    @users = User.select(:first_name, :last_name, :email, :created_at).map do |user|
+    @users = User.select(:first_name, :last_name, :email, :role, :created_at).map do |user|
       UserPresenter.new(user)
     end
   end

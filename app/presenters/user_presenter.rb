@@ -5,7 +5,7 @@ class UserPresenter
     @user = user
   end
 
-  delegate :id, :email, to: :user
+  delegate :id, :email, :role, to: :user
 
   def full_name
     if user.first_name.empty? || user.last_name.empty?

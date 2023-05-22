@@ -9,6 +9,7 @@
           Users
         </th>
         <th scope="col"></th>
+        <th scope="col"></th>
         <th scope="col">
           <%= link_to "+ Create new user", new_user_path, class: "btn-link float-right" %>
         </th>
@@ -21,6 +22,9 @@
           Email
         </th>
         <th scope="col">
+          Role
+        </th>
+        <th scope="col">
           Date Added
         </th>
       </tr>
@@ -30,6 +34,7 @@
         <tr id="user_<%= user.id %>" is="turbo-frame" class="border-t">
           <td><%= user.full_name %></td>
           <td><%= user.email %></td>
+          <td><%= user.role %></td>
           <td><%= user.created_at %></td>
         </tr>
       <% end %>
