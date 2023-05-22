@@ -5,6 +5,39 @@ require 'rails_helper'
 RSpec.describe User, type: :model do
   let(:code) { 'supersecretpassword123' }
 
+  describe '#full_name' do
+    let(:user) do
+      User.create(first_name: first, last_name: last, email: 'email@example.com')
+    end
+
+    context 'with both names' do
+      let(:first) { 'Han' }
+      let(:last) { 'Solo' }
+
+      it 'returns both names' do
+        expect(user.full_name).to eq('Han Solo')
+      end
+    end
+
+    context 'with a first name only' do
+      let(:first) { 'Chewbacca' }
+      let(:last) { '' }
+
+      it "returns the first 2 letters of the user's email" do
+        expect(user.full_name).to eq('em')
+      end
+    end
+
+    context 'with a last name only' do
+      let(:first) { '' }
+      let(:last) { 'R2D2' }
+
+      it "returns the first 2 letters of the user's email" do
+        expect(user.full_name).to eq('em')
+      end
+    end
+  end
+
   context 'validation' do
     it { should define_enum_for(:role).with_values(%i[user member admin]) }
     it { should have_many(:tasks) }

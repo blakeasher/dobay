@@ -5,7 +5,7 @@ RSpec.describe 'users/index', type: :view do
     [
       User.create!(first_name: 'Leia', last_name: 'Solo', email: 'leia@email.com', password: 'verysecure'),
       User.create!(email: 'C3PO@email.com', password: 'verysecure')
-    ].map { |user| UserPresenter.new(user) }
+    ]
   end
 
   before(:each) do

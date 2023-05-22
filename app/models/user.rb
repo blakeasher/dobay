@@ -17,6 +17,14 @@ class User < ApplicationRecord
     User::MEMBER_ROLES.include?(role)
   end
 
+  def full_name
+    if first_name.empty? || last_name.empty?
+      email[0..1]
+    else
+      [first_name, last_name].join(' ')
+    end
+  end
+
   private
 
   def email_domain

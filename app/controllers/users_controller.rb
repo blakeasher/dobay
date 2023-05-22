@@ -4,9 +4,7 @@ class UsersController < ApplicationController
   before_action :set_roles
 
   def index
-    @users = User.select(:first_name, :last_name, :email, :role, :created_at).map do |user|
-      UserPresenter.new(user)
-    end
+    @users = User.select(:first_name, :last_name, :email, :role, :created_at)
   end
 
   def new
@@ -18,7 +16,6 @@ class UsersController < ApplicationController
 
     respond_to do |f|
       if @user.save
-        @user = UserPresenter.new(@user)
         f.html { redirect_to users_path, notice: "User was successfully created." }
       else
         f.html { render :new, status: :unprocessable_entity }
