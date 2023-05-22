@@ -31,12 +31,7 @@
     </thead>
     <tbody id="users">
       <% @users.each do |user| %>
-        <tr id="user_<%= user.id %>" is="turbo-frame" class="border-t">
-          <td><%= user.full_name %></td>
-          <td><%= user.email %></td>
-          <td><%= user.role %></td>
-          <td><%= user.created_at %></td>
-        </tr>
+        <%= render "user", user: user %>
       <% end %>
     </tbody>
   </table>
