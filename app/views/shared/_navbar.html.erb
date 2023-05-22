@@ -1,4 +1,4 @@
-<nav class="relative flex flex-wrap items-center justify-between px-2 py-3 bg-indigo-500 mb-3">
+<nav class="relative flex flex-wrap items-center justify-between px-2 py-3 bg-indigo-500">
   <div class="container px-4 mx-auto flex flex-wrap items-center justify-between">
     <div class="w-full relative flex justify-between lg:w-auto  px-4 lg:static lg:block lg:justify-start">
       <%= link_to "TODO Bay", root_path, class: "text-sm font-bold leading-relaxed inline-block mr-4 py-2 whitespace-nowrap uppercase text-white" %>
@@ -8,16 +8,16 @@
         <span class="block relative w-6 h-px rounded-sm bg-white mt-1"></span>
       </button>
     </div>
-    <div class="lg:flex flex-grow items-center" id="example-navbar-warning">
+    <div class="lg:flex flex-grow items-center">
       <ul class="flex flex-col lg:flex-row list-none ml-auto">
         <li class="nav-item">
           <%= link_to "Tasks", tasks_path, class: "nav-link" %>
         </li>
         <% if current_user %>
-          <li class="nav-item"><%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link" %></li>
           <% if current_user.admin? %>
             <li class="nav-item"><%= link_to "Users", users_path, class: "nav-link" %></li>
           <% end %>
+          <li class="nav-item"><%= link_to "Logout", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link" %></li>
         <% else %>
           <li class="nav-item"><%= link_to "Login", new_user_session_path, class: "nav-link" %></li>
           <li class="nav-item"><%= link_to "Signup", new_user_registration_path, class: "nav-link" %></li>
@@ -26,3 +26,22 @@
     </div>
   </div>
 </nav>
+<div class="mb-3">
+  <% if current_user %>
+    <div class="relative isolate flex items-center gap-x-6 overflow-hidden bg-gray-50 px-6 py-2.5 sm:px-3.5 sm:before:flex-1">
+      <div class="absolute left-[max(-7rem,calc(50%-52rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl" aria-hidden="true">
+        <div class="aspect-[577/310] w-[36.0625rem] bg-gradient-to-r from-[#ff80b5] to-[#9089fc] opacity-30" style="clip-path: polygon(74.8% 41.9%, 97.2% 73.2%, 100% 34.9%, 92.5% 0.4%, 87.5% 0%, 75% 28.6%, 58.5% 54.6%, 50.1% 56.8%, 46.9% 44%, 48.3% 17.4%, 24.7% 53.9%, 0% 27.9%, 11.9% 74.2%, 24.9% 54.1%, 68.6% 100%, 74.8% 41.9%)"></div>
+      </div>
+      <div class="absolute left-[max(45rem,calc(50%+8rem))] top-1/2 -z-10 -translate-y-1/2 transform-gpu blur-2xl" aria-hidden="true">
+        <div class="aspect-[577/310] w-[36.0625rem] bg-gradient-to-r from-[#ff80b5] to-[#9089fc] opacity-30" style="clip-path: polygon(74.8% 41.9%, 97.2% 73.2%, 100% 34.9%, 92.5% 0.4%, 87.5% 0%, 75% 28.6%, 58.5% 54.6%, 50.1% 56.8%, 46.9% 44%, 48.3% 17.4%, 24.7% 53.9%, 0% 27.9%, 11.9% 74.2%, 24.9% 54.1%, 68.6% 100%, 74.8% 41.9%)"></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p class="text-sm leading-6 text-gray-900">
+          <strong class="font-semibold"><%= current_user&.role.capitalize %></strong>
+          <div><svg viewBox="0 0 2 2" class="mx-2 inline h-1 w-1 fill-current" aria-hidden="true"><circle cx="1" cy="1" r="1" /></svg></div>
+          <p class="text-sm"><%= current_user&.email %></p>
+        </p>
+      </div>
+    </div>
+  <% end %>
+</div>
