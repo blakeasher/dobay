@@ -1,7 +1,7 @@
 
 <%= form_with(model: task, class: "border border-rose-600 contents rounded", id: "#{dom_id(task)}_form") do |form| %>
   <div class="border border-gray-300 bg-white rounded-md mt-8">
-    <h5 class="rounded-t-md mt-8 text-gray-600 font-medium text-sm p-4"><%= task.new_record? ? "Create New " : "Update " %>Task</h5>
+    <h5 class="rounded-t-md text-gray-600 font-medium text-sm p-4"><%= task.new_record? ? "Create New " : "Update " %>Task</h5>
     <hr/>
     <% if task.errors.any? %>
       <div id="error_explanation" class="bg-rose-50 text-rose-900 border border-rose-700 rounded-md px-3 py-2 mt-4 mx-4">
@@ -22,7 +22,7 @@
 
         <div>
           <%= form.label :assignee_id %>
-          <%= form.text_field :assignee_id, class: "app-input w-full" %>
+          <%= form.select :assignee_id, assignees, { selected: task.assignee_id || current_user.id },  { class: "app-input mt-1 w-full" } %>
         </div>
       </div>
     </div>

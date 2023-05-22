@@ -1,4 +1,5 @@
 class TasksController < ApplicationController
+  before_action :set_assignees
   before_action :set_task, only: %i[show edit update]
   before_action :authorize_admin!, only: %i[new create]
   before_action :authorize_member!, only: %i[edit update]
@@ -43,6 +44,10 @@ class TasksController < ApplicationController
 
   def set_task
     @task = Task.find(params[:id])
+  end
+
+  def set_assignees
+    @assignees = User.pluck(:email, :id)
   end
 
   def task_params

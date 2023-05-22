@@ -6,9 +6,11 @@ RSpec.describe 'tasks/edit', type: :view do
 
   before(:each) do
     assign(:task, task)
+    assign(:assignees, User.pluck(:email, :id))
   end
 
   it 'renders the edit task form' do
+    sign_in user
     render
 
     assert_select 'form[action=?][method=?]', task_path(task), 'post' do

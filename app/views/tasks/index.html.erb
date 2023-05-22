@@ -9,7 +9,7 @@
   </div>
 
   <% if current_user&.admin? %>
-    <%= render "form", task: Task.new %>
+    <%= render "form", task: Task.new, assignees: @assignees %>
   <% end %>
 
   <div id="tasks" class="container my-12 mx-auto px-4 md:px-12">
