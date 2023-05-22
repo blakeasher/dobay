@@ -72,9 +72,12 @@ The current goal is to build these features for the user and task management por
 # Exploring
 Run these commands to check things out locally:
 ```sh
-# Local development setup
+# ---[ Local development setup ]---
+
+# Install dependencies
 bundle install
-rails db:setp
+# Set up the database (including seeding users & tasks)
+bundle exec rails db:setup
 
 # Run it locally
 bin/dev
@@ -82,6 +85,11 @@ bin/dev
 # Test it
 bundle exec rspec
 ```
+
+Users and tasks are generated during the `rails db:setup` step, so that you can quickly explore
+this app in action locally.
+
+To log in as a generated user, view the not-so-secret credentials in [db/seeds.rb](db/seeds.rb).
 
 # Screenshots
 <div align="center">
