@@ -3,4 +3,5 @@
   <td><%= user.email %></td>
   <td><%= user.role %></td>
   <td><%= l(user.created_at) %></td>
+  <td class="float-right"><%= link_to 'Edit', edit_user_path(user), class: "btn-link w-full bg-purple-700 hover:bg-purple-800" %></td>
 </tr>

@@ -5,5 +5,5 @@ Rails.application.routes.draw do
   root 'tasks#index'
 
   resources :tasks, only: %i[index show new create edit update]
-  resources :users, only: %i[index new create]
+  resources :users, only: %i[index new create edit update]
 end
