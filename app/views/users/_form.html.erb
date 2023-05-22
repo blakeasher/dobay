@@ -22,6 +22,10 @@
         <%= f.label :email_address %>
         <%= f.email_field :email, class: "app-input w-full" %>
       </div>
+      <div class="w-full">
+        <%= f.label :role %>
+        <%= f.select :role, roles, {}, { class: "app-input mt-1 w-full" } %>
+      </div>
     </div>
     <hr/>
     <div class="actions p-4 bg-gray-50 rounded-b-lg flex justify-between">

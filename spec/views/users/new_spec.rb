@@ -6,6 +6,7 @@ RSpec.describe 'users/new', type: :view do
 
   before(:each) do
     assign(:user, user)
+    assign(:roles, User.roles.keys)
   end
 
   it 'renders new user form' do

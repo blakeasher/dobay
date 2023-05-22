@@ -1,6 +1,7 @@
 class UsersController < ApplicationController
   before_action :authorize_admin!
   before_action :authenticate_user!
+  before_action :set_roles
 
   def index
     @users = User.select(:first_name, :last_name, :email, :created_at).map do |user|
@@ -13,7 +14,7 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.create(password: Devise.friendly_token, role: :member, **user_params)
+    @user = User.create(password: Devise.friendly_token, **user_params)
 
     respond_to do |f|
       if @user.save
@@ -28,6 +29,10 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:first_name, :last_name, :email)
+    params.require(:user).permit(:first_name, :last_name, :email, :role)
+  end
+
+  def set_roles
+    @roles = User.roles.keys
   end
 end
