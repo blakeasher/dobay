@@ -42,4 +42,13 @@
   .nav-item {
     @apply px-3 py-2 flex items-center text-xs uppercase font-bold leading-snug text-white hover:opacity-75;
   }
+  .flash {
+    @apply py-2 px-3 mb-5 border font-medium rounded-lg inline-block;
+  }
+  .success {
+    @apply flash border-green-500 bg-green-50 text-green-500;
+  }
+  .error {
+    @apply flash border-rose-600 bg-rose-50 text-rose-600;
+  }
 }

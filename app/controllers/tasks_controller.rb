@@ -19,24 +19,27 @@ class TasksController < ApplicationController
 
   def create
     @task = Task.new(author_id: current_user.id, assignee_id: current_user.id, **task_params)
+    msg = "Success! Task created."
 
-    respond_to do |format|
+    respond_to do |f|
       if @task.save
-        format.turbo_stream
-        format.html { redirect_to task_url(@task), notice: "Task was successfully created." }
+        f.turbo_stream { flash.now[:notice] = msg }
+        f.html { redirect_to task_url(@task), notice: msg }
       else
-        format.html { render :new, status: :unprocessable_entity }
+        f.html { render :new, status: :unprocessable_entity }
       end
     end
   end
 
   def update
-    respond_to do |format|
+    msg = "Success! Task updated."
+
+    respond_to do |f|
       if @task.update(task_params)
-        format.turbo_stream
-        format.html { redirect_to task_url(@task), notice: 'Task was successfully updated.' }
+        f.turbo_stream { flash.now[:notice] = msg }
+        f.html { redirect_to task_url(@task), notice: msg }
       else
-        format.html { render :edit, status: :unprocessable_entity }
+        f.html { render :edit, status: :unprocessable_entity }
       end
     end
   end

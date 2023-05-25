@@ -1,0 +1,7 @@
+<div id="flash">
+  <% if notice.present? %>
+    <p class="success"><%= notice %></p>
+  <% elsif alert.present? %>
+    <p class="error"><%= alert %></p>
+  <% end %>
+</div>
