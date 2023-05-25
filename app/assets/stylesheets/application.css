@@ -32,6 +32,11 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: linear-gradient(to right, white, white),linear-gradient(90deg,#ffd16a,#ec61b2 50%,#6e40f1);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
 }
 
 .app-input {

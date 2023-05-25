@@ -1,34 +1,36 @@
+<%= form_with(model: task, id: "#{dom_id(task)}_form") do |form| %>
+  <div class="modal-container">
+    <div class="modal border border-gray-300 bg-white rounded-md mt-8">
+      <h5 class="rounded-t-md text-gray-600 font-medium text-sm p-4"><%= task.new_record? ? "Create New " : "Update " %>Task</h5>
+      <hr/>
+      <% if task.errors.any? %>
+        <div id="error_explanation" class="bg-rose-50 text-rose-900 border border-rose-700 rounded-md px-3 py-2 mt-4 mx-4">
+          <p><%= task.errors.map(&:full_message).join(" ") %></p>
+        </div>
+      <% end %>
+      <div class="inputs p-4">
+        <div class="flex flex-col">
+          <div>
+            <%= form.label :title %>
+            <%= form.text_field :title, class: "app-input w-full" %>
+          </div>
 
-<%= form_with(model: task, class: "border border-rose-600 contents rounded", id: "#{dom_id(task)}_form") do |form| %>
-  <div class="border border-gray-300 bg-white rounded-md mt-8">
-    <h5 class="rounded-t-md text-gray-600 font-medium text-sm p-4"><%= task.new_record? ? "Create New " : "Update " %>Task</h5>
-    <hr/>
-    <% if task.errors.any? %>
-      <div id="error_explanation" class="bg-rose-50 text-rose-900 border border-rose-700 rounded-md px-3 py-2 mt-4 mx-4">
-        <p><%= task.errors.map(&:full_message).join(" ") %></p>
+          <div>
+            <%= form.label :completed_at %>
+            <%= form.datetime_field :completed_at, class: "app-input w-full" %>
+          </div>
+
+          <div>
+            <%= form.label :assignee_id %>
+            <%= form.select :assignee_id, assignees, { selected: task.assignee_id || current_user.id },  { class: "app-input mt-1 w-full" } %>
+          </div>
+        </div>
       </div>
-    <% end %>
-    <div class="inputs p-4">
-      <div class="flex flex-col">
-        <div>
-          <%= form.label :title %>
-          <%= form.text_field :title, class: "app-input w-full" %>
-        </div>
-
-        <div>
-          <%= form.label :completed_at %>
-          <%= form.datetime_field :completed_at, class: "app-input w-full" %>
-        </div>
-
-        <div>
-          <%= form.label :assignee_id %>
-          <%= form.select :assignee_id, assignees, { selected: task.assignee_id || current_user.id },  { class: "app-input mt-1 w-full" } %>
-        </div>
+      <hr/>
+      <div class="actions p-4 bg-gray-50 rounded-b-lg flex justify-between">
+        <%= link_to "Cancel", tasks_path, class: "btn-link btn-alt border" %>
+        <%= form.button %>
       </div>
-    </div>
-
-    <div class="actions p-4 rounded-b-lg flex justify-between">
-      <%= form.button %>
     </div>
   </div>
 <% end %>

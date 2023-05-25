@@ -1,3 +1,4 @@
+<%= turbo_frame_tag "modal" %>
 <%= turbo_stream_from @tasks %>
 <div class="w-full">
   <% if notice.present? %>
@@ -9,12 +10,12 @@
   </div>
 
   <% if current_user&.admin? %>
-    <%= render "form", task: Task.new, assignees: @assignees %>
+    <%= link_to "+ Create new task", new_task_path, data: { turbo_frame: "modal" }, class: "btn-link float-right" %>
   <% end %>
 
   <div id="tasks" class="container my-12 mx-auto px-4 md:px-12">
     <div class="flex flex-wrap gap-4 mx-auto justify-between">
-        <%= render @tasks %>
+      <%= render @tasks %>
     </div>
   </div>
 </div>
