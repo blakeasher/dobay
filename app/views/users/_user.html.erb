@@ -1,7 +1,21 @@
-<tr id="user_<%= user.id %>" is="turbo-frame" class="border-t">
-  <td><%= user.full_name %></td>
-  <td><%= user.email %></td>
-  <td><%= user.role %></td>
-  <td><%= l(user.created_at) %></td>
-  <td class="float-right"><%= link_to 'Edit', edit_user_path(user), class: "btn-link w-full bg-purple-700 hover:bg-purple-800" %></td>
-</tr>
+<div id="<%= dom_id user %>" class="index-item  md:grid md:grid-cols-5">
+  <p class="px-1 py-2">
+    <span class="index-row-label">Name</span>
+    <%= user.full_name %>
+  </p>
+  <p class="px-1 py-2">
+    <span class="index-row-label">Email</span>
+    <%= user.email %>
+  </p>
+  <p class="px-1 py-2">
+    <span class="index-row-label">Role</span>
+    <%= user.role %>
+  </p>
+  <p class="px-1 py-2">
+    <span class="index-row-label">Date Added</span>
+    <%= l(user.created_at) %>
+  </p>
+  <div class="px-1 py-2 xs-sm:actions mt-4 md:mt-0">
+    <%= link_to 'Edit', edit_user_path(user), data: { turbo_frame: "modal" }, class: "btn-link px-8 md:float-right text-center bg-purple-700 hover:bg-purple-800" %>
+  </div>
+</div>

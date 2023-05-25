@@ -1,0 +1,7 @@
+<%= turbo_stream.prepend "users" do %>
+  <%= render "user", user: @user %>
+<% end %>
+<%= turbo_stream.remove "#{dom_id(User.new)}_form" %>
+<%= turbo_stream.replace "flash" do %>
+  <%= render "shared/flash" %>
+<% end %>

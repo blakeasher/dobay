@@ -1,36 +1,38 @@
-<div class="modal-container">
-  <%= form_for user, html: { class: "modal rounded-md" } do |f| %>
-    <h5 class="text-gray-600 font-medium text-sm p-4"><%= user.new_record? ? "Create New " : "Update " %>User</h5>
-    <hr/>
-    <% if user.errors.any? %>
-      <div id="error_explanation" class="bg-rose-50 text-rose-900 border border-rose-700 rounded-md px-3 py-2 mt-4 mx-4">
-        <p><%= user.errors.first.full_message %></p>
-      </div>
-    <% end %>
-    <div class="inputs p-4">
-      <div class="flex gap-2">
-        <div>
-          <%= f.label :first_name %>
-          <%= f.text_field :first_name, class: "app-input" %>
+<%= form_with(model: user, id: "#{dom_id(user)}_form") do |f| %>
+  <div class="overlay-bg">
+    <div class="overlay-modal">
+      <h5 class="text-gray-600 font-medium text-sm p-4"><%= user.new_record? ? "Create New " : "Update " %>User</h5>
+      <hr/>
+      <% if user.errors.any? %>
+        <div id="error_explanation" class="error px-3 py-2 mt-4 mx-4">
+          <p><%= user.errors.first.full_message %></p>
         </div>
-        <div>
-          <%= f.label :last_name %>
-          <%= f.text_field :last_name, class: "app-input" %>
+      <% end %>
+      <div class="inputs p-4">
+        <div class="flex gap-2">
+          <div>
+            <%= f.label :first_name %>
+            <%= f.text_field :first_name, class: "app-input" %>
+          </div>
+          <div>
+            <%= f.label :last_name %>
+            <%= f.text_field :last_name, class: "app-input" %>
+          </div>
+        </div>
+        <div class="w-full">
+          <%= f.label :email_address %>
+          <%= f.email_field :email, class: "app-input w-full" %>
+        </div>
+        <div class="w-full">
+          <%= f.label :role %>
+          <%= f.select :role, roles, {}, { class: "app-input mt-1 w-full" } %>
         </div>
       </div>
-      <div class="w-full">
-        <%= f.label :email_address %>
-        <%= f.email_field :email, class: "app-input w-full" %>
-      </div>
-      <div class="w-full">
-        <%= f.label :role %>
-        <%= f.select :role, roles, {}, { class: "app-input mt-1 w-full" } %>
+      <hr/>
+      <div class="actions p-4 bg-gray-50 rounded-b-lg flex justify-between">
+        <%= link_to "Cancel", users_path, class: "btn-link btn-alt border" %>
+        <%= f.button %>
       </div>
     </div>
-    <hr/>
-    <div class="actions p-4 bg-gray-50 rounded-b-lg flex justify-between">
-      <%= link_to "Cancel", users_path, class: "btn-link btn-alt border" %>
-      <%= f.button %>
-    </div>
-  <% end %>
   </div>
+<% end %>

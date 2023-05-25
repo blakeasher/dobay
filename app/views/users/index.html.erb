@@ -1,35 +1,20 @@
-<div class="rounded-md border bg-white">
-  <table class="w-full text-left">
-    <thead>
-      <tr class="border-b py-1">
-        <th scope="col" class="text-lg">
-          Users
-        </th>
-        <th scope="col"></th>
-        <th scope="col"></th>
-        <th scope="col"></th>
-        <th scope="col">
-          <%= link_to "+ Create new user", new_user_path, class: "btn-link float-right" %>
-        </th>
-      </tr>
-      <tr class="bg-gray-50">
-        <th scope="col">
-          Name
-        </th>
-        <th scope="col">
-          Email
-        </th>
-        <th scope="col">
-          Role
-        </th>
-        <th scope="col">
-          Date Added
-        </th>
-        <th scope="col"></th>
-      </tr>
-    </thead>
-    <tbody id="users">
+<%= turbo_frame_tag "modal" %>
+<%= turbo_frame_tag "flash" %>
+<%= turbo_stream_from @users %>
+<div>
+  <div class="container rounded-md border bg-white">
+    <div class="flex justify-between items-center py-5 px-4">
+      <h1 class="text-lg font-medium text-gray-700">Users</h1>
+      <%= link_to "+ Create new user", new_user_path, data: { turbo_frame: "modal" }, class: "btn-link float-right" %>
+    </div>
+    <div class="index-labels md:grid md:grid-cols-5">
+      <div>Name</div>
+      <div>Email</div>
+      <div>Role</div>
+      <div>Date Added</div>
+    </div>
+    <div id="users">
       <%= render @users %>
-    </tbody>
-  </table>
+    </div>
+  </div>
 </div>

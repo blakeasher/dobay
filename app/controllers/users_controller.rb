@@ -2,11 +2,13 @@ class UsersController < ApplicationController
   before_action :authorize_admin!
   before_action :authenticate_user!
   before_action :set_roles
-  before_action :set_user, only: %i[edit update]
+  before_action :set_user, only: %i[edit update show]
 
   def index
-    @users = User.select(:id, :first_name, :last_name, :email, :role, :created_at)
+    @users = User.select(:id, :first_name, :last_name, :email, :role, :created_at).order(created_at: :desc)
   end
+
+  def show; end
 
   def new
     @user = User.new
@@ -17,7 +19,10 @@ class UsersController < ApplicationController
 
     respond_to do |f|
       if @user.save
-        f.html { redirect_to users_path, notice: "User was successfully created." }
+        msg = "Success! #{@user.role.capitalize} added."
+
+        f.turbo_stream { flash.now[:notice] = msg }
+        f.html { redirect_to user_url(@user), notice: msg }
       else
         f.html { render :new, status: :unprocessable_entity }
       end
@@ -28,11 +33,14 @@ class UsersController < ApplicationController
   end
 
   def update
-    respond_to do |format|
+    respond_to do |f|
       if @user.update(user_params)
-        format.html { redirect_to users_path, notice: 'User was successfully updated.' }
+        msg = "Success! #{@user.role.capitalize} updated."
+
+        f.turbo_stream { flash.now[:notice] = msg }
+        f.html { redirect_to user_url(@user), notice: msg }
       else
-        format.html { render :edit, status: :unprocessable_entity }
+        f.html { render :edit, status: :unprocessable_entity }
       end
     end
   end

@@ -16,9 +16,9 @@ RSpec.describe 'Users', type: :system do
         expect(page).to have_selector('body')
 
         within('main') do
-          expect(page).to have_text('+ Create new user')
+          expect(page).to have_link('+ Create new user')
         end
-        within('tbody') do
+        within('#users') do
           User.limit(2).pluck(:email).each do |email|
             expect(page).to have_content(email)
           end
