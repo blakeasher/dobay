@@ -1,0 +1,4 @@
+<%= turbo_stream.replace "#{dom_id(@task)}" do %>
+  <%= render "task", task: @task %>
+<% end %>
+<%= turbo_stream.remove "#{dom_id(@task)}_form" %>
