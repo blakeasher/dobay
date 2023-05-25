@@ -27,6 +27,18 @@
   h1,h2,h3,h4,h5 {
     @apply text-gray-600;
   }
+  .index-labels {
+    @apply hidden gap-2 bg-gray-50 py-5 px-4 text-sm font-medium text-gray-700 border-t;
+  }
+  .index-item {
+    @apply px-3 py-4 hover:bg-gray-50 sm:grid-flow-row gap-2 text-gray-500 border-t text-sm items-center;
+  }
+  .index-row-label {
+    @apply block md:hidden font-medium text-xs text-gray-400 mb-1;
+  }
+  .actions {
+    @apply flex justify-between gap-6 md:gap-2 px-1;
+  }
   .nav-item {
     @apply px-3 py-2 flex items-center text-xs uppercase font-bold leading-snug text-white hover:opacity-75;
   }

@@ -1,30 +1,24 @@
-<div id="<%= dom_id task %>" class="card rounded-lg shadow-lg text-gray-500">
-  <p class="my-5">
-    <span class="block font-medium text-sm text-gray-400 mb-1">Description</span>
+<div id="<%= dom_id task %>" class="index-item md:grid md:grid-cols-6">
+  <p class="px-1 py-2 col-span-2">
+    <span class="index-row-label">Title</span>
     <%= task.title %>
   </p>
-
-  <p class="my-5">
-    <span class="block font-medium text-sm text-gray-400 mb-1">Completion Status</span>
+  <p class="px-1 py-2">
+    <span class="index-row-label">Status</span>
     <%= task.completed_at.nil? ? '🎯  To do' : '🎉  Complete!' %>
   </p>
-
-  <p class="my-5">
-    <span class="block font-medium text-sm text-gray-400 mb-1">Assignee</span>
+  <p class="overflow-clip px-1 py-2">
+    <span class="index-row-label">Assignee</span>
     <%= task.assignee.email %>
   </p>
-
-  <p class="my-5">
-    <span class="block font-medium text-sm text-gray-400 mb-1">Date Created</span>
+  <p class="px-1 py-2">
+    <span class="index-row-label">Date Added</span>
     <%= l(task.created_at) %>
   </p>
-
-  <div class="p-none flex justify-between gap-2">
-    <% if action_name != "show" %>
-      <%= link_to "View", task, class: "btn-link w-full" %>
-      <% if current_user&.task_authorized? %>
-        <%= link_to 'Edit', edit_task_path(task), data: { turbo_frame: "modal" }, class: "btn-link w-full bg-purple-700 hover:bg-purple-800" %>
-      <% end %>
+  <div class="actions mt-4 md:mt-0">
+    <%= link_to "View", task, class: "btn-link w-1/2 text-center" %>
+    <% if current_user&.task_authorized? %>
+      <%= link_to 'Edit', edit_task_path(task), data: { turbo_frame: "modal" }, class: "btn-link w-1/2 text-center bg-purple-700 hover:bg-purple-800" %>
     <% end %>
   </div>
 </div>

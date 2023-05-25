@@ -6,7 +6,7 @@ class TasksController < ApplicationController
   before_action :authenticate_user!, except: %i[index show]
 
   def index
-    @tasks = Task.all.includes(:assignee)
+    @tasks = Task.all.includes(:assignee).order(completed_at: :desc, created_at: :desc)
   end
 
   def show; end

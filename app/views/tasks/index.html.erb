@@ -1,20 +1,23 @@
 <%= turbo_frame_tag "modal" %>
 <%= turbo_stream_from @tasks %>
-<div class="w-full">
+<div>
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium border border-green-500 rounded-lg inline-block" id="notice"><%= notice %></p>
   <% end %>
-
-  <div class="flex justify-center items-center">
-    <h1 class="font-bold text-4xl">Tasks</h1>
-  </div>
-
-  <% if current_user&.admin? %>
-    <%= link_to "+ Create new task", new_task_path, data: { turbo_frame: "modal" }, class: "btn-link float-right" %>
-  <% end %>
-
-  <div id="tasks" class="container my-12 mx-auto px-4 md:px-12">
-    <div class="flex flex-wrap gap-4 mx-auto justify-between">
+  <div class="container rounded-md border bg-white">
+    <div class="flex justify-between items-center py-5 px-4">
+      <h1 class="text-lg font-medium text-gray-700">Tasks</h1>
+      <% if current_user&.admin? %>
+        <%= link_to "+ Create new task", new_task_path, data: { turbo_frame: "modal" }, class: "btn-link float-right" %>
+      <% end %>
+    </div>
+    <div class="index-labels md:grid md:grid-cols-6">
+      <div class="col-span-2">Description</div>
+      <div>Status</div>
+      <div>Assignee</div>
+      <div>Date Added</div>
+    </div>
+    <div id="tasks">
       <%= render @tasks %>
     </div>
   </div>
